@@ -144,7 +144,7 @@ $(function(){
 	];
 	/* campos viejos de ForoActivo que el foro no usa, y los que solo toca el staff o un sistema */
 	var VIEJOS = ['localizacion', 'empleo /ocio', 'humor', 'comentarios', 'sitio web', 'facebook', 'x (twitter)', 'pinterest', 'skype'];
-	var SISTEMA = ['wones', 'saldo', 'conteo', 'reputacion', 'creditos', 'galeria', 'carrera', 'logros', 'ingreso a la universidad'];
+	var SISTEMA = ['wones', 'saldo', 'conteo', 'reputacion', 'creditos', 'galeria', 'carrera', 'logros', 'ingreso a la universidad', 'ascensos'];
 	var CORTO = {'nombre de usuario':'Usuario', 'direccion de correo electronico':'Correo', 'cambiar tu contrasena':'Contraseña', 'descarga la informacion y contenido que has publicado en este foro':'Tus datos'};
 	/* Sobre mí: usa el editor oficial del foro (SCEditor de ForoActivo), el mismo de la pestaña Firma. Esta pestaña no lo trae, así que se cargan sus archivos y se copia la configuración de la página de la firma (idioma, barra, emoticonos). Empieza mostrando el texto con formato (no los [b]); el botón de código cambia a los códigos. La paleta de colores es la misma de la firma (función paleta) */
 	var sobre = null;
