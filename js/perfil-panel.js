@@ -136,7 +136,7 @@ $(function(){
 		['ima', 'Imágenes', 'image', {'portada':'panorama', 'imagen grande':'portrait', 'icon online':'account_circle'}],
 		['enl', 'Enlaces', 'link', {'instagram':'photo_camera', 'relaciones y cronologia':'diversity_3', 'ficha':'assignment_ind', 'baul':'inventory_2', 'soritok':'tag', 'kakaotalk':'chat'}],
 		['uni', 'Universidad', 'school', {'ano de ingreso':'calendar_month'}, 'e'],
-		['doc', 'Docente', 'co_present', {'laboratorio':'science', 'oficina':'meeting_room', 'horario de atencion':'schedule'}, 'p'],
+		['doc', 'Docente', 'co_present', {'laboratorio':'science', 'oficina':'meeting_room'}, 'p'],
 		['hv', 'Hoja de vida', 'work', {'trabajo actual':'work', 'experiencia':'history_edu', 'idiomas':'translate', 'pasatiempos':'interests', 'servicio militar':'military_tech', 'mbti':'psychology', 'tipo de sangre':'bloodtype', 'estado civil':'diversity_1', 'cumpleanos':'cake'}, 'c'],
 		['cue', 'Cuenta', 'person', {'nombre de usuario':'person', 'direccion de correo electronico':'mail', 'cambiar tu contrasena':'key', 'descarga la informacion y contenido que has publicado en este foro':'download'}],
 		['otr', 'Otros', 'more_horiz', {}],
