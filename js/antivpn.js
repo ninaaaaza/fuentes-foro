@@ -113,7 +113,6 @@ function cierra(r,inv,libre){
   else if(libre){b='Conexión con VPN';t='Con VPN, proxy o Tor solo puedes conectarte si ya tienes cuenta.'}
   else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a class="lg-mas" href="/login"><i class="material-symbols-outlined" aria-hidden="true">login</i>Ya tengo cuenta</a>'}
   else{b='Cuenta en revisión';t='Mientras tu cuenta no sea aceptada, no puedes entrar con VPN, proxy o Tor. Desactívala y recarga la página.'}
-  if(r=='vpn')t+=' Si no usas VPN, revisa que la hora de tu computador o celular esté en automático.';
   var cap=document.createElement('div'),lg=libre&&document.querySelector('#main-content .lg');cap.className='vpn-cap';
   if(lg){
     /* página de conexión: se usa su misma tarjeta, sin la opción de registrarse (se muda con #main-content, porque sus estilos dependen de él) */
