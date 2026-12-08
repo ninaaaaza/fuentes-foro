@@ -101,8 +101,8 @@ function arranca(){
 function cierra(r,inv,libre){
   /* el aviso usa la tarjeta de la página de conexión (.lg, de conexion.js); en la versión móvil no existe y queda una caja simple */
   var css="html.vpn-no{overflow:hidden}html.vpn-no body>:not(.vpn-cap){display:none!important}"+
-    ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414)}"+
-    ".vpn-cap>.lg{box-sizing:border-box;min-height:100%;align-items:center}.vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-reg{margin-top:18px}";
+    ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;display:grid;align-content:safe center;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414)}"+
+    ".vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-reg{margin-top:18px}";
   if(window.lgCss)lgCss();
   else css+=".vpn-cap>.lg{display:flex;justify-content:center;padding:20px;font:12px/1.5 Arial,sans-serif;color:#ddd}"+
     ".vpn-cap .lg-caja{width:min(420px,100%);padding:28px 24px;border-radius:26px;background:rgba(255,255,255,.06);text-align:center}"+
@@ -116,11 +116,11 @@ function cierra(r,inv,libre){
   if(r=='vpn')t+=' Si no usas VPN, revisa que la hora de tu computador o celular esté en automático.';
   var cap=document.createElement('div'),lg=libre&&document.querySelector('#main-content .lg');cap.className='vpn-cap';
   if(lg){
-    /* página de conexión: se usa su misma tarjeta, sin la opción de registrarse */
+    /* página de conexión: se usa su misma tarjeta, sin la opción de registrarse (se muda con #main-content, porque sus estilos dependen de él) */
     var av=lg.querySelector('.lg-ava'),h=lg.querySelector('h1'),p=lg.querySelector('.lg-sub');
     if(av)av.innerHTML=ico;if(h)h.textContent=b;if(p)p.textContent=t;
     [].forEach.call(lg.querySelectorAll('.lg-o,.lg-reg'),function(x){x.remove()});
-    cap.appendChild(lg);
+    cap.appendChild(lg.closest('#main-content')||lg);
   }else{
     cap.innerHTML='<div class="lg"><div class="lg-caja"><span class="lg-ava">'+ico+'</span><h1>'+b+'</h1><p class="lg-sub">'+t+'</p>'+a+'</div></div>';
     if(libre){
