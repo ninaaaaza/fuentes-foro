@@ -102,16 +102,16 @@ function cierra(r,inv,libre){
   /* el aviso usa la tarjeta de la página de conexión (.lg, de conexion.js); en la versión móvil no existe y queda una caja simple */
   var css="html.vpn-no{overflow:hidden}html.vpn-no body>:not(.vpn-cap){display:none!important}"+
     ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;display:grid;align-content:safe center;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414)}"+
-    ".vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-reg{margin-top:18px}";
+    ".vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-mas{margin-top:18px}";
   if(window.lgCss)lgCss();
   else css+=".vpn-cap>.lg{display:flex;justify-content:center;padding:20px;font:12px/1.5 Arial,sans-serif;color:#ddd}"+
     ".vpn-cap .lg-caja{width:min(420px,100%);padding:28px 24px;border-radius:26px;background:rgba(255,255,255,.06);text-align:center}"+
-    ".vpn-cap .lg-ava{display:none}.vpn-cap h1{margin:0 0 8px;font:bold 16px/1.3 Arial,sans-serif;text-transform:uppercase}.vpn-cap .lg-reg{display:block;padding:12px;border-radius:99px;background:rgba(255,255,255,.1);color:inherit;text-decoration:none}";
+    ".vpn-cap .lg-ava{display:none}.vpn-cap h1{margin:0 0 8px;font:bold 16px/1.3 Arial,sans-serif;text-transform:uppercase}.vpn-cap .lg-mas{display:block;padding:12px;border-radius:99px;background:rgba(255,255,255,.1);color:inherit;text-decoration:none}";
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   var ico='<i class="material-symbols-outlined" aria-hidden="true">shield_lock</i>',b,t,a='';
   if(r=='bloq'){b='No pudimos revisar tu conexión';t='Desactiva el bloqueador de anuncios o de rastreadores para Skyland y recarga la página.'}
   else if(libre){b='Conexión con VPN';t='Con VPN, proxy o Tor solo puedes conectarte si ya tienes cuenta.'}
-  else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a class="lg-reg" href="/login"><i class="material-symbols-outlined" aria-hidden="true">login</i>Ya tengo cuenta</a>'}
+  else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a class="lg-mas" href="/login"><i class="material-symbols-outlined" aria-hidden="true">login</i>Ya tengo cuenta</a>'}
   else{b='Cuenta en revisión';t='Mientras tu cuenta no sea aceptada, no puedes entrar con VPN, proxy o Tor. Desactívala y recarga la página.'}
   if(r=='vpn')t+=' Si no usas VPN, revisa que la hora de tu computador o celular esté en automático.';
   var cap=document.createElement('div'),lg=libre&&document.querySelector('#main-content .lg');cap.className='vpn-cap';
