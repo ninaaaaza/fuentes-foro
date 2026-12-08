@@ -17,6 +17,7 @@
    Una conexión limpia se recuerda 30 minutos, solo mientras la IP sea la misma (api.ipify.org). */
 (function(){
 var de=document.documentElement,K='vpnChk',P=location.pathname,PC='public-7g3g78-06bg89-056x36',IP4=null;
+var TB=''; /* link del Tumblr de Skyland para el aviso (vacío = el texto sale sin link) */
 window.AVPN=1;
 function ok(){de.classList.add('vpn-ok')}
 if(/bot|crawl|spider|slurp|mediapartners|facebookexternalhit/i.test(navigator.userAgent))return ok();
@@ -102,7 +103,7 @@ function cierra(r,inv,libre){
   /* el aviso usa la tarjeta de la página de conexión (.lg, de conexion.js); en la versión móvil no existe y queda una caja simple */
   var css="html.vpn-no{overflow:hidden}html.vpn-no body>:not(.vpn-cap){display:none!important}"+
     ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;display:grid;align-content:safe center;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414)}"+
-    ".vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-mas{margin-top:18px}";
+    ".vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-sub a{font-weight:bold;color:var(--tx,#fff);text-decoration:none}.vpn-cap .lg-mas{margin-top:18px}";
   if(window.lgCss)lgCss();
   else css+=".vpn-cap>.lg{display:flex;justify-content:center;padding:20px;font:12px/1.5 Arial,sans-serif;color:#ddd}"+
     ".vpn-cap .lg-caja{width:min(420px,100%);padding:28px 24px;border-radius:26px;background:rgba(255,255,255,.06);text-align:center}"+
@@ -113,11 +114,12 @@ function cierra(r,inv,libre){
   else if(libre){b='Conexión con VPN';t='Con VPN, proxy o Tor solo puedes conectarte si ya tienes cuenta.'}
   else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a class="lg-mas" href="/login"><i class="material-symbols-outlined" aria-hidden="true">login</i>Ya tengo cuenta</a>'}
   else{b='Cuenta en revisión';t='Mientras tu cuenta no sea aceptada, no puedes entrar con VPN, proxy o Tor. Desactívala y recarga la página.'}
+  if(r=='vpn')t+=' Si no usas VPN y te sale este aviso, escríbenos a '+(TB?'<a href="'+TB+'" target="_blank" rel="noopener">nuestro Tumblr</a>':'nuestro Tumblr')+'.';
   var cap=document.createElement('div'),lg=libre&&document.querySelector('#main-content .lg');cap.className='vpn-cap';
   if(lg){
     /* página de conexión: se usa su misma tarjeta, sin la opción de registrarse (se muda con #main-content, porque sus estilos dependen de él) */
     var av=lg.querySelector('.lg-ava'),h=lg.querySelector('h1'),p=lg.querySelector('.lg-sub');
-    if(av)av.innerHTML=ico;if(h)h.textContent=b;if(p)p.textContent=t;
+    if(av)av.innerHTML=ico;if(h)h.textContent=b;if(p)p.innerHTML=t;
     [].forEach.call(lg.querySelectorAll('.lg-o,.lg-reg'),function(x){x.remove()});
     cap.appendChild(lg.closest('#main-content')||lg);
   }else{
