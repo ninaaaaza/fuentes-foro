@@ -117,7 +117,7 @@ function cierra(r,inv,libre){
   var cap=document.createElement('div');cap.className='vpn-cap';
   cap.innerHTML='<div>'+ico+'<b>'+b+'</b><span>'+t+'</span>'+a+'</div>';
   if(libre){
-    var f=[].filter.call(document.forms,function(x){return /login|sendpassword/.test(x.getAttribute('action')||'')&&x.querySelector('input[type=password],input[name=email]')}).pop();
+    var f=document.querySelector('form[name=form_login]')||[].filter.call(document.forms,function(x){return /sendpassword/.test(x.getAttribute('action')||'')})[0];
     if(f)cap.firstChild.appendChild(f);
   }
   document.body.appendChild(cap);
