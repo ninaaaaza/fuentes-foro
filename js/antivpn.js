@@ -99,26 +99,34 @@ function arranca(){
 }
 
 function cierra(r,inv,libre){
-  var s=document.createElement('style');
-  s.textContent="html.vpn-no{overflow:hidden}html.vpn-no body>:not(.vpn-cap){display:none!important}"+
-    ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414);font:bold 9px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#ddd)}"+
-    ".vpn-cap>div{display:grid;justify-items:center;gap:12px;max-width:340px;padding:28px 26px;border-radius:18px;background:color-mix(in srgb,currentColor 8%,transparent);text-align:center}"+
-    ".vpn-cap .material-symbols-outlined{font-size:34px}.vpn-cap b{font-size:11px}"+
-    ".vpn-cap a{padding:7px 16px;border-radius:99px;background:color-mix(in srgb,currentColor 14%,transparent);color:inherit;text-decoration:none}"+
-    ".vpn-cap form{display:grid;gap:8px;width:100%;text-transform:none;letter-spacing:0}";
-  document.head.appendChild(s);
-  var ico=document.querySelector('link[href*="Material+Symbols"]')?'<i class="material-symbols-outlined" aria-hidden="true">vpn_lock</i>':'';
-  var b,t,a='';
+  /* el aviso usa la tarjeta de la página de conexión (.lg, de conexion.js); en la versión móvil no existe y queda una caja simple */
+  var css="html.vpn-no{overflow:hidden}html.vpn-no body>:not(.vpn-cap){display:none!important}"+
+    ".vpn-cap{visibility:visible;position:fixed;inset:0;z-index:2147483000;overflow:auto;background:var(--grano,none) 0 0/150px,var(--bg,#141414)}"+
+    ".vpn-cap>.lg{box-sizing:border-box;min-height:100%;align-items:center}.vpn-cap .lg-ava i{font-size:40px}.vpn-cap .lg-reg{margin-top:18px}";
+  if(window.lgCss)lgCss();
+  else css+=".vpn-cap>.lg{display:flex;justify-content:center;padding:20px;font:12px/1.5 Arial,sans-serif;color:#ddd}"+
+    ".vpn-cap .lg-caja{width:min(420px,100%);padding:28px 24px;border-radius:26px;background:rgba(255,255,255,.06);text-align:center}"+
+    ".vpn-cap .lg-ava{display:none}.vpn-cap h1{margin:0 0 8px;font:bold 16px/1.3 Arial,sans-serif;text-transform:uppercase}.vpn-cap .lg-reg{display:block;padding:12px;border-radius:99px;background:rgba(255,255,255,.1);color:inherit;text-decoration:none}";
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  var ico='<i class="material-symbols-outlined" aria-hidden="true">shield_lock</i>',b,t,a='';
   if(r=='bloq'){b='No pudimos revisar tu conexión';t='Desactiva el bloqueador de anuncios o de rastreadores para Skyland y recarga la página.'}
-  else if(libre){b='Conexión con VPN';t='Con VPN, proxy o Tor solo puedes conectarte si tu cuenta ya fue aceptada.'}
-  else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a href="/login">Ya tengo cuenta</a>'}
+  else if(libre){b='Conexión con VPN';t='Con VPN, proxy o Tor solo puedes conectarte si ya tienes cuenta.'}
+  else if(inv){b='Conexión no permitida';t='Skyland no se puede ver con VPN, proxy o Tor. Desactívala y recarga la página.';a='<a class="lg-reg" href="/login"><i class="material-symbols-outlined" aria-hidden="true">login</i>Ya tengo cuenta</a>'}
   else{b='Cuenta en revisión';t='Mientras tu cuenta no sea aceptada, no puedes entrar con VPN, proxy o Tor. Desactívala y recarga la página.'}
   if(r=='vpn')t+=' Si no usas VPN, revisa que la hora de tu computador o celular esté en automático.';
-  var cap=document.createElement('div');cap.className='vpn-cap';
-  cap.innerHTML='<div>'+ico+'<b>'+b+'</b><span>'+t+'</span>'+a+'</div>';
-  if(libre){
-    var f=document.querySelector('form[name=form_login]')||[].filter.call(document.forms,function(x){return /sendpassword/.test(x.getAttribute('action')||'')})[0];
-    if(f)cap.firstChild.appendChild(f);
+  var cap=document.createElement('div'),lg=libre&&document.querySelector('#main-content .lg');cap.className='vpn-cap';
+  if(lg){
+    /* página de conexión: se usa su misma tarjeta, sin la opción de registrarse */
+    var av=lg.querySelector('.lg-ava'),h=lg.querySelector('h1'),p=lg.querySelector('.lg-sub');
+    if(av)av.innerHTML=ico;if(h)h.textContent=b;if(p)p.textContent=t;
+    [].forEach.call(lg.querySelectorAll('.lg-o,.lg-reg'),function(x){x.remove()});
+    cap.appendChild(lg);
+  }else{
+    cap.innerHTML='<div class="lg"><div class="lg-caja"><span class="lg-ava">'+ico+'</span><h1>'+b+'</h1><p class="lg-sub">'+t+'</p>'+a+'</div></div>';
+    if(libre){
+      var f=document.querySelector('form[name=form_login]')||[].filter.call(document.forms,function(x){return /sendpassword/.test(x.getAttribute('action')||'')})[0];
+      if(f)cap.querySelector('.lg-caja').appendChild(f);
+    }
   }
   document.body.appendChild(cap);
   de.classList.add('vpn-no');
